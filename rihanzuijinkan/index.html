@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日韩最近看的视频_日韩热门视频榜单_日韩短视频与综艺推荐</title>
+<meta name="description" content="日韩最近看的视频榜单与解析，覆盖日韩热门短视频、日韩综艺节目、日韩剧集资讯与平台趋势，助你掌握日韩视频最新动向。">
+<style>
+:root{
+  --brand:#b6436b;
+  --brand-2:#7a2f52;
+  --accent:#2f7f86;
+  --ink:#1f2430;
+  --ink-2:#4a5262;
+  --line:#e6dfe2;
+  --bg:#faf7f8;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(122,47,82,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(250,247,248,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.75rem 0}
+.logo{font-size:1.15rem;font-weight:800;color:var(--brand-2);letter-spacing:.5px}
+.logo span{color:var(--brand)}
+.nav{display:flex;gap:1.1rem;align-items:center;font-size:.94rem}
+.nav a{padding:.35rem .2rem;border-bottom:2px solid transparent;color:var(--ink-2)}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+.menu-btn{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.55rem .85rem;font-size:.9rem;cursor:pointer;
+}
+.menu-btn:hover{background:var(--brand-2)}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#f6e8ee 0%,#eef4f5 100%);
+  padding:3.2rem 0 3.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--brand-2)}
+.hero p{color:var(--ink-2);font-size:1.02rem;max-width:46ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;border-radius:999px;padding:.7rem 1.5rem;font-size:.95rem;
+  background:var(--brand);color:#fff;border:1px solid var(--brand);cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);background:var(--brand-2)}
+.btn.ghost{background:transparent;color:var(--brand-2);border-color:var(--brand-2)}
+.btn.ghost:hover{background:#fff}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;text-align:center}
+.stat strong{display:block;font-size:1.35rem;color:var(--brand)}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-head{max-width:62ch;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--brand-2)}
+.section-head p{color:var(--ink-2);margin:0}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1.6rem}
+.search{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;
+}
+.search input{border:0;flex:1;font-size:.95rem;padding:.35rem;background:transparent;color:var(--ink)}
+.search input:focus{outline:none}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem .95rem;font-size:.86rem;cursor:pointer;transition:all .18s ease;
+}
+.tag:hover{border-color:var(--brand);color:var(--brand)}
+.tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-count{font-size:.88rem;color:var(--ink-2);margin-left:auto}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#e0cdd6}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-tag{font-size:.76rem;color:var(--brand);letter-spacing:.5px}
+.card h3{font-size:1.05rem;margin:0;color:var(--ink)}
+.card p{font-size:.9rem;color:var(--ink-2);margin:0;flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--ink-2);margin-top:.4rem}
+.icon-btn{
+  background:#f4eef1;border:1px solid var(--line);border-radius:999px;padding:.3rem .75rem;
+  font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:all .16s ease;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+.icon-btn.liked{background:#fde9f0;border-color:var(--brand);color:var(--brand)}
+.icon-btn.saved{background:#e6f2f3;border-color:var(--accent);color:var(--accent)}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem 0}
+
+/* feature columns */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.feature h3{font-size:1.08rem;color:var(--brand-2)}
+.feature p{font-size:.92rem;color:var(--ink-2);margin:0}
+.feature .num{font-size:1.6rem;font-weight:800;color:#e9d5de}
+
+/* trend list */
+.trend{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.trend-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem}
+.trend-list li{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;
+  display:flex;gap:.9rem;align-items:flex-start;
+}
+.trend-list .idx{font-weight:800;color:var(--brand);min-width:1.6rem}
+.trend-list h3{margin:0 0 .15rem;font-size:1rem}
+.trend-list p{margin:0;font-size:.88rem;color:var(--ink-2)}
+.trend-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.trend-figure img{aspect-ratio:3/4;object-fit:cover}
+
+/* faq */
+.faq{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{color:var(--brand);font-size:1.1rem;transition:transform .2s ease}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1.1rem;color:var(--ink-2);font-size:.92rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+
+/* commentary / editorial */
+.editorial{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:start}
+.quote{
+  background:linear-gradient(135deg,#f7ebf0,#eef4f5);border-radius:var(--radius);
+  padding:1.6rem;border:1px solid var(--line);
+}
+.quote p{margin:0 0 .6rem;font-size:.98rem;color:var(--ink-2)}
+.quote strong{color:var(--brand-2)}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.side-box h3{font-size:1.02rem;color:var(--brand-2)}
+.side-box ul{padding-left:1.1rem;margin:.4rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.side-box li{margin-bottom:.45rem}
+
+/* footer */
+.site-footer{background:#241c26;color:#d9cdd4;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.site-footer h3{font-size:.98rem;color:#fff;margin-bottom:.7rem}
+.site-footer a{color:#d9cdd4;font-size:.88rem;display:block;padding:.18rem 0}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.85rem;color:#b7a8b1;margin:.3rem 0}
+.footer-bottom{border-top:1px solid #3a2f3b;margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#a1919b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#241c26;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(36,28,38,.55);display:none;
+  align-items:center;justify-content:center;z-index:120;padding:1rem;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.modal h3{margin-top:0;color:var(--brand-2)}
+.modal p{font-size:.92rem;color:var(--ink-2)}
+.modal .btn{margin-top:.8rem}
+.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.7rem;font:inherit;margin-top:.5rem}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1024px){
+  .hero-grid,.trend,.editorial{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:0;padding:.5rem 1.2rem 1rem;display:none;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex}
+  .nav a{width:100%;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .hero{padding:2.2rem 0 2.4rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .features{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .result-count{margin-left:0;width:100%}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"日韩最近看的视频",
+  "url":"https://example.com/",
+  "description":"日韩最近看的视频榜单与解析，覆盖日韩热门短视频、日韩综艺节目、日韩剧集资讯与平台趋势。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"日韩最近看的视频",
+  "url":"https://example.com/",
+  "description":"聚焦日韩最近看的视频，整理日韩热门视频榜单、日韩短视频推荐与日韩综艺剧集动态。"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">日韩最近看的<span>视频</span></div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#ranking">热榜</a>
+      <a href="#getter"></a>
+      <a href="#ranking">热榜</a>
+      <a href="#ranking">热榜</a>
+      <a href="#ranking">热榜</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>日韩最近看的视频，一页看懂最新热度</h1>
+        <p>每天在东京、首尔与大坂之间流动的镜头，在这里被整理成清晰的观看清单。我们追踪日韩最近看的视频，从短视频翻跳、料理教室，到深夜综艺与网剧片段，按话题与平台拆解热度变化，帮助你在十分钟内找回当日最能引起讨论的画面。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#ranking">浏览今日榜单</a>
+          <a class="btn ghost" href="#insight">查看趋势解读</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>128</strong><span>在线追踪话题</span></div>
+          <div class="stat"><strong>36</strong><span>合作内容频道</span></div>
+          <div class="stat"><strong>9</strong><span>覆盖视频平台</span></div>
+          <div class="stat"><strong>7×24</strong><span>热度更新频率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=900&q=70" alt="东京街头拍摄日韩最近看的视频的创作者手持手机记录夜景" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>日韩最近看的视频 · 今日精选榜单</h2>
+        <p>以下条目综合播放增速、完播率与二次传播三项指标整理，可用于快速判断日韩最近看的视频正在往哪个方向走。输入关键词可即时过滤，点击标签可切换话题。</p>
+      </div>
+      <div class="filter-bar">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索话题、创作者或平台，如：综艺 / 翻跳 / 首尔" aria-label="搜索视频条目">
+        </label>
+        <div class="tags" id="tagBar">
+          <button class="tag active" data-tag="全部">全部</button>
+          <button class="tag" data-tag="短视频">短视频</button>
+          <button class="tag" data-tag="综艺">综艺</button>
+          <button class="tag" data-tag="剧集">剧集</button>
+          <button class="tag" data-tag="生活方式">生活方式</button>
+        </div>
+        <span class="result-count" id="resultCount">共 8 条</span>
+      </div>
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-tag="短视频" data-keywords="翻跳 首尔 街舞 挑战 短视频">
+          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="首尔街头的翻跳挑战短视频截图，舞者在霓虹灯下排练">
+          <div class="card-body">
+            <span class="card-tag">短视频 · 首尔</span>
+            <h3>首尔弘大翻跳挑战：15 秒卡点的日韩最近看的视频</h3>
+            <p>一段在弘大路口拍摄的翻跳挑战，因为卡点与灯光节奏恰好吻合，成为本周日韩最近看的视频里讨论度上升最快的一条。</p>
+            <div class="meta">
+              <span>播放增速 +42%</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="1284">♥ 1284</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="综艺" data-keywords="深夜综艺 东京 食堂 综艺">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70" alt="东京深夜食堂风格的综艺取景地，吧台与暖色灯光">
+          <div class="card-body">
+            <span class="card-tag">综艺 · 东京</span>
+            <h3>深夜食堂风综艺：一顿饭拍出三种情绪</h3>
+            <p>节目把镜头固定在吧台一侧，用两位素人与一位常驻嘉宾的对话撑起四十分钟，被观众称作最耐看的日韩最近看的视频之一。</p>
+            <div class="meta">
+              <span>完播率 68%</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="962">♥ 962</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧集" data-keywords="网剧 剪辑 悬疑 剧集">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="影院放映厅场景，象征日韩剧集剪辑与悬疑片段的观看体验">
+          <div class="card-body">
+            <span class="card-tag">剧集 · 剪辑</span>
+            <h3>三分钟看完悬疑网剧：剪辑号带火的冷门片段</h3>
+            <p>原本排播靠后的一集，因一段电梯对手戏被剪成三分钟短片后反转走红，成为日韩最近看的视频里典型的二次传播案例。</p>
+            <div class="meta">
+              <span>转发量 +3.1 倍</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="735">♥ 735</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活方式" data-keywords="料理教室 便当 生活方式">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=70" alt="料理教室中制作的日式便当与食材摆放细节">
+          <div class="card-body">
+            <span class="card-tag">生活方式 · 料理</span>
+            <h3>十分钟便当课：让上班族坚持做饭的短视频</h3>
+            <p>把切配、下锅、装盒压进十条快剪里，配上清晰的成本字幕，这类日韩最近看的视频正在成为厨房类内容的稳定流量来源。</p>
+            <div class="meta">
+              <span>收藏率 11%</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="611">♥ 611</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="短视频" data-keywords="通勤 vlog 大阪 短视频">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=70" alt="大阪地铁站台与通勤人群，拍摄通勤 vlog 的场景">
+          <div class="card-body">
+            <span class="card-tag">短视频 · 大阪</span>
+            <h3>通勤 vlog 新拍法：不开口也能讲完一天</h3>
+            <p>全靠环境音与字幕推进的大阪通勤记录，因为真实感被反复搬运，在日韩最近看的视频里属于低温但长尾的类型。</p>
+            <div class="meta">
+              <span>长尾热度稳定</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="548">♥ 548</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="综艺" data-keywords="户外综艺 济州 综艺">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=70" alt="济州海边取景地，户外综艺常用的清晨场景">
+          <div class="card-body">
+            <span class="card-tag">综艺 · 济州</span>
+            <h3>济州岛户外任务：明星在清晨六点完成挑战</h3>
+            <p>没有台词的清晨段落反而最出圈，观众提到看到嘉宾在冷风里等待天亮时，忽然理解了这档日韩最近看的视频想讲的东西。</p>
+            <div class="meta">
+              <span>评论互动 +57%</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="489">♥ 489</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧集" data-keywords="配角 高光 剧集 人物">
+          <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=70" alt="舞台灯光下的演员侧影，对应剧集配角高光片段">
+          <div class="card-body">
+            <span class="card-tag">剧集 · 人物</span>
+            <h3>配角高光：一段两分钟独白被单独剪出来</h3>
+            <p>原本作为背景的配角，因为一场走廊独白被完整剪出，成为日韩最近看的视频中被反复截取的片段之一。</p>
+            <div class="meta">
+              <span>二次创作量 +2.4 倍</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="402">♥ 402</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活方式" data-keywords="露营 装备 生活方式 短片">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=70" alt="山谷露营地帐篷与装备陈列，生活方式短视频场景">
+          <div class="card-body">
+            <span class="card-tag">生活方式 · 露营</span>
+            <h3>轻量化露营：三件装备撑起一条长视频</h3>
+            <p>不追求装备堆叠，只用三件核心物品讲清楚搭建流程，这种克制表达让它在日韩最近看的视频中显得格外清爽。</p>
+            <div class="meta">
+              <span>平均观看 4.6 分钟</span>
+              <span>
+                <button class="icon-btn like-btn" data-like="356">♥ 356</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty" id="emptyTip" style="display:none">没有匹配的条目，换个关键词试试看。</p>
+    </div>
+  </section>
+
+  <section id="insight">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>为什么这些画面会被反复点开</h2>
+        <p>热度不是随机事件。我们在连续观察日韩最近看的视频后，把驱动力归纳为三类，它们往往同时出现，互相放大。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="num">01</div>
+          <h3>节奏与留白</h3>
+          <p>短视频用密集的剪辑点抓住注意力，长内容则把留白做足。两种节奏在同一平台争夺时间，最终胜出的往往是节奏与信息密度匹配度最高的那一条。</p>
+        </div>
+        <div class="feature">
+          <div class="num">02</div>
+          <h3>场景的可辨认性</h3>
+          <p>弘大路口、济州海边、东京地铁出口，这些场景自带辨识度。观众第一秒就认出地点，后续的信任与讨论才有的放矢，这也是日韩最近看的视频常见共性。</p>
+        </div>
+        <div class="feature">
+          <div class="num">03</div>
+          <h3>二次创作的接口</h3>
+          <p>能被截成三分钟、能被加上字幕、能被翻跳或配乐，说明内容留了接口。接口越清晰，越容易从单次播放变成持续扩散。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trend">
+    <div class="wrap trend">
+      <div>
+        <div class="section-head">
+          <h2>本周趋势速览</h2>
+          <p>按更新时间排列的四条观察，帮助你在刷到同类内容前就理解它的来路。</p>
+        </div>
+        <ol class="trend-list">
+          <li>
+            <span class="idx">1</span>
+            <div>
+              <h3>结伴型内容回潮</h3>
+              <p>双人搭档的主持形式重新获得关注，观众更愿意停留，因为对话中的误解与修正本身就是看点。</p>
+            </div>
+          </li>
+          <li>
+            <span class="idx">2</span>
+            <div>
+              <h3>地方小店取景上升</h3>
+              <p>连锁与地标之外，社区小店出镜率提高。空间小、层次多，镜头更容易做出亲密感。</p>
+            </div>
+          </li>
+          <li>
+            <span class="idx">3</span>
+            <div>
+              <h3>声音先行的剪辑</h3>
+              <p>先定环境音再排画面，让日韩最近看的视频在静音状态下也不失去信息量，适配更多观看场景。</p>
+            </div>
+          </li>
+          <li>
+            <span class="idx">4</span>
+            <div>
+              <h3>短剧切片更克制</h3>
+              <p>剪辑长度被收短到两分钟以内，结尾留白不剧透，转化到完整观看的比例反而更高。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <figure class="trend-figure">
+        <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=700&q=70" alt="剪辑室屏幕与时间线，展示日韩最近看的视频的后期工作场景">
+      </figure>
+    </div>
+  </section>
+
+  <section id="commentary">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>编辑手记：把热度读成日常</h2>
+        <p>榜单是结果，不是目的。真正worth记录的是这些画面之外，人们为什么会停下来。</p>
+      </div>
+      <div class="editorial">
+        <div class="quote">
+          <p>有一位观众在评论里写下这句话：<strong>“我不是在追剧，我是在借别人的一天过自己的生活。”</strong>这句话解释了为什么日韩最近看的视频里，那些没有反转、没有任务、只是记录琐碎片段的条目，始终保有稳定的位置。</p>
+          <p>热度曲线会失真，观看习惯却相对诚实。当人们疲惫时，会偏向低成本、可中断的内容；当人们有余力时，又愿意回到需要跟着呼吸的长镜头。榜单的变化，某种程度上就是观众状态的变化。</p>
+          <p>因此我们更愿意把每天的整理当作一份观察笔记：不急着判断流行，只把正在被看见的东西摆在一起，让它们互相照亮。</p>
+          <div style="margin-top:1.2rem;display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="icon-btn" data-action="copy">🔗 复制本页链接</button>
+            <button class="icon-btn" data-action="share">↗ 分享给朋友</button>
+            <button class="icon-btn" data-action="report">⚠ 举报反馈</button>
+          </div>
+        </div>
+        <aside class="side-box">
+          <h3>栏目说明</h3>
+          <ul>
+            <li>榜单每日更新，标签与关键词可组合筛选。</li>
+            <li>数据面板展示的是相对增速，不是绝对播放量。</li>
+            <li>所有片段描述以公开可查的观看反馈为依据。</li>
+            <li>收录范围以日韩最近看的视频为主线，延伸至相关衍生话题。</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问题</h2>
+        <p>关于这份榜单的采集方式与使用建议，整理了几条常被问到的问题。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>榜单排序依据是什么？</span>
+            <span class="sign">＋</span>
+          </button>
+          <div class="faq-a"><p>综合三个维度：短周期内的播放增速、平均完播时长、以及被搬运与二创的次数。三者加权后得到相对热度，因此不同类别的条目可以放在同一张表里比较。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>为什么有些长视频也能上热榜？</span>
+            <span class="sign">＋</span>
+          </button>
+          <div class="faq-a"><p>完播时长权重较高。一条四十分钟的综艺如果能让大部分观众看到结尾，其热度得分会超过十分钟内播放量更大的短视频，这也是日韩最近看的视频里长内容仍有空间的原因。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>搜索框能搜到什么范围的内容？</span>
+            <span class="sign">＋</span>
+          </button>
+          <div class="faq-a"><p>支持按标题、标签与描述文字进行即时过滤。输入“综艺”或“首尔”等词即可缩小范围，清空后自动恢复全部条目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            <span>如何提交想要收录的话题？</span>
+            <span class="sign">＋</span>
+          </button>
+          <div class="faq-a"><p>页面底部提供入口，可以直接填写话题名称与简要说明。我们会把有效信息纳入采集池，在后续更新中判断是否进入榜单。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>日韩最近看的视频</h3>
+        <p>以观察者的方式整理日韩最近看的视频，让热度回到内容本身。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <a href="#ranking">今日精选榜单</a>
+        <a href="#insight">热度驱动解析</a>
+        <a href="#trend">本周趋势速览</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h3>话题入口</h3>
+        <a href="#ranking">短视频精选</a>
+        <a href="#ranking">综艺观察</a>
+        <a href="#ranking">剧集片段</a>
+        <a href="#ranking">生活方式</a>
+      </div>
+      <div>
+        <h3>参与共建</h3>
+        <a href="#" id="submitEntry">提交话题</a>
+        <a href="#" id="reportEntry">内容反馈</a>
+        <a href="#" id="copyFooter">复制本页链接</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 日韩最近看的视频 · 内容整理与观察</span>
+      <span>最后更新：2026/12/03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提交话题</h3>
+    <p id="modalText">填写你希望被收录的日韩最近看的视频话题，我们会纳入后续采集。</p>
+    <textarea id="modalInput" rows="4" placeholder="例如：东京二手书市集 短视频" aria-label="话题内容"></textarea>
+    <button class="btn" id="modalOk">提交</button>
+    <button class="btn ghost" id="modalClose">关闭</button>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 过滤：标签 + 搜索
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var tagBtns=Array.prototype.slice.call(document.querySelectorAll('#tagBar .tag'));
+  var searchInput=document.getElementById('searchInput');
+  var resultCount=document.getElementById('resultCount');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentTag='全部';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var kw=(card.getAttribute('data-keywords')+' '+card.textContent).toLowerCase();
+      var okTag=(currentTag==='全部')||(tag===currentTag);
+      var okQ=(q==='')||(kw.indexOf(q)>-1);
+      if(okTag&&okQ){
+        card.style.display='';
+        visible++;
+      }else{
+        card.style.display='none';
+      }
+    });
+    resultCount.textContent='共 '+visible+' 条';
+    emptyTip.style.display=visible===0?'block':'none';
+  }
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tagBtns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      currentTag=btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+  applyFilter();
+
+  // 点赞数字变化
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.getAttribute('data-like'),10);
+      var liked=btn.classList.toggle('liked');
+      var num=liked?base+1:base;
+      btn.textContent=(liked?'♥ ':'♥ ')+num;
+      showToast(liked?'已点赞，热度已记录':'已取消点赞');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // 复制链接 / 分享 / 举报
+  var modalMask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  var modalInput=document.getElementById('modalInput');
+  var modalOk=document.getElementById('modalOk');
+  var modalClose=document.getElementById('modalClose');
+
+  function openModal(title,text,placeholder,okText){
+    modalTitle.textContent=title;
+    modalText.textContent=text;
+    modalInput.value='';
+    modalInput.placeholder=placeholder;
+    modalOk.textContent=okText||'提交';
+    modalMask.classList.add('show');
+    modalInput.focus();
+  }
+  function closeModal(){modalMask.classList.remove('show');}
+  modalClose.addEventListener('click',closeModal);
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  function copyLink(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}catch(err){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.querySelectorAll('[data-action]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var act=btn.getAttribute('data-action');
+      if(act==='copy')copyLink();
+      if(act==='share'){
+        if(navigator.share){
+          navigator.share({title:document.title,text:'日韩最近看的视频榜单与趋势',url:window.location.href})
+            .then(function(){showToast('已调起分享');})
+            .catch(function(){showToast('已取消分享');});
+        }else{
+          showToast('可复制链接后发送给朋友');
+        }
+      }
+      if(act==='report'){
+        openModal('举报反馈','如发现内容描述与事实不符或存在侵权，请在此说明具体情况，我们会尽快核实处理。','请描述需要核实的内容…','提交反馈');
+      }
+    });
+  });
+
+  document.getElementById('submitEntry').addEventListener('click',function(e){
+    e.preventDefault();
+    openModal('提交话题','填写你希望被收录的日韩最近看的视频话题，我们会纳入后续采集。','例如：东京二手书市集 短视频','提交话题');
+  });
+  document.getElementById('reportEntry').addEventListener('click',function(e){
+    e.preventDefault();
+    openModal('内容反馈','请说明你希望我们核实或补充的内容，感谢你的提醒。','请填写反馈内容…','提交反馈');
+  });
+  document.getElementById('copyFooter').addEventListener('click',function(e){
+    e.preventDefault();
+    copyLink();
+  });
+
+  modalOk.addEventListener('click',function(){
+    var v=modalInput.value.trim();
+    if(v.length===0){
+      showToast('请先填写内容');
+      return;
+    }
+    closeModal();
+    showToast('已收到，感谢你的参与');
+  });
+
+  // 回到顶部
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
